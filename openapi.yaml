@@ -1,0 +1,157 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Gene Dai API
+  license:
+    name: MIT
+servers:
+  - url: https://api.genedai.com/v1
+paths:
+  /genomes:
+    get:
+      summary: List all genomes
+      operationId: listGenomes
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: An paged array of genomes
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genomes'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a genome record
+      operationId: createGenome
+      responses:
+        201:
+          description: Genome record created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /genomes/{genomeId}:
+    get:
+      summary: Retrieve details for a specific genome
+      operationId: getGenomeById
+      parameters:
+        - name: genomeId
+          in: path
+          required: true
+          description: The unique identifier of the genome to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Detailed information about the requested genome including genetic variants and analysis results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Genome'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /analyses:
+    get:
+      summary: List all genetic analyses
+      operationId: listAnalyses
+      parameters:
+        - name: status
+          in: query
+          description: Filter analyses by current status
+          required: false
+          schema:
+            type: string
+            enum: [pending, processing, completed, failed]
+      responses:
+        200:
+          description: A list of genetic analyses with their current status and results when available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analyses'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Submit a new genetic analysis job
+      operationId: createAnalysis
+      responses:
+        201:
+          description: Analysis job submitted successfully and is now queued for processing
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Genome:
+      required:
+        - id
+        - sequence
+      properties:
+        id:
+          type: string
+        sequence:
+          type: string
+        variants:
+          type: array
+          items:
+            type: string
+    Genomes:
+      type: array
+      items:
+        $ref: '#/components/schemas/Genome'
+    Analysis:
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        results:
+          type: object
+    Analyses:
+      type: array
+      items:
+        $ref: '#/components/schemas/Analysis'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

@@ -1,0 +1,106 @@
+---
+title: Configuration
+description: Configure Gene Dai for optimal performance and integration
+---
+
+## Environment Setup
+
+Proper configuration is essential for maximizing Gene Dai's performance with your genetic data workflows.
+
+<Steps>
+  <Step title="Choose Environment" icon="settings">
+    Select between sandbox and production environments based on your development stage.
+  </Step>
+  <Step title="Set API Endpoints" icon="globe">
+    Configure the correct base URLs for your chosen environment.
+  </Step>
+  <Step title="Configure Timeouts" icon="clock">
+    Adjust request timeouts based on your data processing needs.
+  </Step>
+  <Step title="Enable Logging" icon="file-text">
+    Set up comprehensive logging for debugging and monitoring.
+  </Step>
+</Steps>
+
+## Configuration Options
+
+<Tabs>
+  <Tab title="SDK Configuration" icon="code">
+    Configure the Gene Dai SDK for your preferred programming language.
+
+    <CodeGroup tabs="Python,JavaScript,Java">
+      ```python
+from genedai import Client
+
+client = Client(
+    api_key="your_key",
+    base_url="https://api.genedai.com/v1",
+    timeout=30,
+    retries=3
+)
+```
+      ```javascript
+const { Client } = require('genedai');
+
+const client = new Client({
+  apiKey: 'your_key',
+  baseUrl: 'https://api.genedai.com/v1',
+  timeout: 30000,
+  retries: 3
+});
+```
+      ```java
+import com.genedai.Client;
+
+Client client = new Client.Builder()
+    .apiKey("your_key")
+    .baseUrl("https://api.genedai.com/v1")
+    .timeout(30)
+    .retries(3)
+    .build();
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Webhook Settings" icon="webhook">
+    Configure webhooks for real-time notifications on analysis completion.
+
+    <Expandable title="Webhook Payload Format" default-open="false">
+      Webhook payloads include analysis results, metadata, and status information in JSON format.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use environment variables to store sensitive configuration values like API keys.
+</Callout>
+
+## Advanced Settings
+
+<ExpandableGroup>
+  <Expandable title="Performance Tuning" default-open="false">
+    Optimize Gene Dai for large-scale genomic data processing by adjusting batch sizes and concurrency settings.
+  </Expandable>
+  <Expandable title="Data Compression" default-open="false">
+    Enable compression for faster data transfers, especially useful for large genomic datasets.
+  </Expandable>
+  <Expandable title="Error Handling" default-open="false">
+    Configure retry policies and error handling strategies for robust integration.
+  </Expandable>
+</ExpandableGroup>
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `GENEDAI_API_KEY` | Your API key | None |
+| `GENEDAI_BASE_URL` | API base URL | `https://api.genedai.com/v1` |
+| `GENEDAI_TIMEOUT` | Request timeout (seconds) | `30` |
+| `GENEDAI_RETRIES` | Number of retries | `3` |
+
+<Update label="2024-08-10" description="v1.5.0" tags={["improvement"]}>
+## Configuration Improvements
+
+- Added support for environment variable configuration
+- Improved SDK initialization options
+- Enhanced error handling for configuration issues
+</Update>

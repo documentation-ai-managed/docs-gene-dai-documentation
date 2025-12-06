@@ -1,0 +1,100 @@
+---
+title: Webhooks
+description: Set up webhooks for real-time notifications from Gene Dai
+---
+
+## Webhook Overview
+
+Webhooks allow you to receive real-time notifications when genetic analysis jobs complete or when important events occur in your Gene Dai account.
+
+<Columns cols={2}>
+  <Card title="Event Types" icon="bell" href="#event-types">
+    Learn about the different webhook events you can subscribe to.
+  </Card>
+  <Card title="Security" icon="shield" href="#security">
+    Ensure your webhooks are secure and verified.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+<Steps>
+  <Step title="Create Endpoint" icon="server">
+    Set up an HTTPS endpoint in your application to receive webhook payloads.
+  </Step>
+  <Step title="Register Webhook" icon="plus">
+    Register your endpoint URL in the Gene Dai dashboard or via API.
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Specify which events you want to receive notifications for.
+  </Step>
+  <Step title="Test Integration" icon="check">
+    Send test webhooks to verify your endpoint is working correctly.
+  </Step>
+</Steps>
+
+## Event Types
+
+<Tabs>
+  <Tab title="Analysis Events" icon="play">
+    Receive notifications when genetic analyses start, progress, or complete.
+
+    <Expandable title="Analysis Completed" default-open="true">
+      Fired when a genetic analysis job finishes processing. Includes results summary and download links.
+    </Expandable>
+
+    <Expandable title="Analysis Failed" default-open="false">
+      Notifies you of analysis failures with error details and troubleshooting information.
+    </Expandable>
+  </Tab>
+  <Tab title="Data Events" icon="database">
+    Get notified about data upload status and processing updates.
+
+    <CodeGroup tabs="JSON Payload">
+      ```json
+{
+  "event": "analysis.completed",
+  "data": {
+    "job_id": "job_12345",
+    "status": "completed",
+    "results_url": "https://api.genedai.com/v1/jobs/job_12345/results",
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+}
+```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Always verify webhook signatures to ensure the requests are coming from Gene Dai.
+</Callout>
+
+## Security and Verification
+
+<ExpandableGroup>
+  <Expandable title="Signature Verification" default-open="true">
+    Each webhook request includes a signature header for verification. Use your webhook secret to validate authenticity.
+  </Expandable>
+  <Expandable title="IP Whitelisting" default-open="false">
+    Whitelist Gene Dai's IP addresses to add an extra layer of security.
+  </Expandable>
+  <Expandable title="HTTPS Required" default-open="false">
+    Webhook endpoints must use HTTPS to protect sensitive genetic data in transit.
+  </Expandable>
+</ExpandableGroup>
+
+## Best Practices
+
+- Implement idempotency to handle duplicate webhook deliveries
+- Set reasonable timeouts for webhook processing
+- Log webhook attempts for debugging
+- Monitor webhook delivery success rates
+
+<Update label="2024-07-01" description="v1.2.0" tags={["feature"]}>
+## Webhook Enhancements
+
+- Added support for custom event filtering
+- Improved webhook retry logic
+- Enhanced payload security with digital signatures
+</Update>

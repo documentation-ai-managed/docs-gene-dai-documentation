@@ -1,0 +1,90 @@
+---
+title: Advanced Features
+description: Explore advanced Gene Dai capabilities for complex genetic analysis
+---
+
+## Custom Analysis Pipelines
+
+Build sophisticated genetic analysis workflows using Gene Dai's advanced pipeline features.
+
+<Steps>
+  <Step title="Define Pipeline" icon="git-branch">
+    Create a custom pipeline configuration specifying analysis steps and parameters.
+  </Step>
+  <Step title="Upload Data" icon="upload">
+    Submit your genetic data to the pipeline for processing.
+  </Step>
+  <Step title="Monitor Progress" icon="eye">
+    Track pipeline execution in real-time through status APIs.
+  </Step>
+  <Step title="Retrieve Results" icon="download">
+    Access comprehensive analysis results and visualizations.
+  </Step>
+</Steps>
+
+## Machine Learning Integration
+
+<Tabs>
+  <Tab title="Model Training" icon="cpu">
+    Train custom ML models on your genetic datasets for specialized analysis.
+
+    <CodeGroup tabs="Python">
+      ```python
+from genedai.ml import Trainer
+
+trainer = Trainer(api_key="your_key")
+model = trainer.train(
+    dataset="gs://your-bucket/genetic-data",
+    target="disease_risk",
+    features=["variants", "expression"]
+)
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Inference" icon="zap">
+    Use pre-trained models for rapid genetic risk assessment.
+
+    <Callout kind="info">
+      Pre-trained models are available for common genetic conditions and traits.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Batch Processing
+
+<Expandable title="Large-Scale Analysis" default-open="true">
+  Process thousands of genetic samples simultaneously using our batch processing capabilities.
+
+  | Batch Size | Processing Time | Cost |
+  |------------|-----------------|------|
+  | 100 samples | ~2 hours | $50 |
+  | 1000 samples | ~8 hours | $400 |
+  | 10000 samples | ~24 hours | $3000 |
+</Expandable>
+
+<Expandable title="Parallel Processing" default-open="false">
+  Leverage distributed computing for faster analysis of large genomic datasets.
+</Expandable>
+
+## Data Export and Integration
+
+<ExpandableGroup>
+  <Expandable title="Export Formats" default-open="false">
+    Export analysis results in multiple formats including VCF, JSON, CSV, and PDF reports.
+  </Expandable>
+  <Expandable title="Third-Party Integration" default-open="false">
+    Connect Gene Dai with popular bioinformatics tools and healthcare systems.
+  </Expandable>
+  <Expandable title="API Integration" default-open="false">
+    Build custom integrations using our comprehensive REST and GraphQL APIs.
+  </Expandable>
+</ExpandableGroup>
+
+<Update label="2024-06-15" description="v1.0.0" tags={["feature", "breaking"]}>
+## Initial Advanced Features
+
+- Introduced custom pipeline builder
+- Added machine learning model training capabilities
+- Launched batch processing for large datasets
+- Implemented advanced data export options
+</Update>

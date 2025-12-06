@@ -1,0 +1,94 @@
+---
+title: Authentication
+description: Learn how to authenticate with the Gene Dai API
+---
+
+## Authentication Methods
+
+Gene Dai supports multiple authentication methods to ensure secure access to your genetic data. Choose the method that best fits your use case.
+
+<Tabs>
+  <Tab title="API Key" icon="key">
+    Use API keys for programmatic access. This is the recommended method for most applications.
+
+    <Steps>
+      <Step title="Generate Key" icon="plus">
+        Log into your Gene Dai dashboard and navigate to the API Keys section.
+      </Step>
+      <Step title="Copy Key" icon="copy">
+        Copy the generated API key to a secure location.
+      </Step>
+      <Step title="Include in Requests" icon="send">
+        Add the key to your API requests using the Authorization header.
+      </Step>
+    </Steps>
+
+    <CodeGroup tabs="cURL,Python">
+      ```bash
+curl -H "Authorization: Bearer your_api_key_here" \
+  https://api.genedai.com/v1/genomes
+```
+      ```python
+import requests
+
+headers = {"Authorization": "Bearer your_api_key_here"}
+response = requests.get("https://api.genedai.com/v1/genomes", headers=headers)
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="OAuth 2.0" icon="shield">
+    For web applications requiring user consent, use OAuth 2.0 flow.
+
+    <Callout kind="tip">
+      OAuth 2.0 is ideal for applications that need to access user-specific genetic data.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Security Best Practices
+
+<Expandable title="API Key Management" default-open="true">
+  - Store API keys securely and never expose them in client-side code
+  - Rotate keys regularly for enhanced security
+  - Use different keys for different environments (development, staging, production)
+  - Monitor key usage through the dashboard
+</Expandable>
+
+<Expandable title="Request Security" default-open="false">
+  - Always use HTTPS for all API communications
+  - Validate SSL certificates
+  - Implement proper error handling to avoid exposing sensitive information
+  - Rate limit your requests to prevent abuse
+</Expandable>
+
+## Troubleshooting Authentication Issues
+
+<Callout kind="alert">
+  If you're receiving 401 Unauthorized errors, check that your API key is valid and properly formatted.
+</Callout>
+
+Common issues include:
+- Expired or revoked API keys
+- Incorrect Authorization header format
+- Missing or malformed API key
+- Network connectivity problems
+
+Contact support if you continue to experience authentication problems.
+
+## Rate Limiting
+
+Gene Dai implements rate limiting to ensure fair usage. Monitor your request rates through the X-RateLimit headers in API responses.
+
+| Limit Type | Requests per Minute |
+|------------|---------------------|
+| Free tier | 100                 |
+| Pro tier  | 1000                |
+| Enterprise| Unlimited          |
+
+<Update label="2024-09-20" description="v1.8.0" tags={["security"]}>
+## Security Enhancements
+
+- Added OAuth 2.0 support for web applications
+- Improved rate limiting with more granular controls
+- Enhanced API key validation
+</Update>
